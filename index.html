@@ -1013,69 +1013,108 @@ main{width:100%} .report-section>*{min-width:0}.section-content{width:100%}
 @media(max-width:700px){#s5 .year-entry{grid-template-columns:1fr;gap:8px}#s5 .year-entry h3 span{display:inline;margin-right:10px}#s5 h2{font-size:23px}#s5 .year-closing{font-size:16px}#s5 .section-content{gap:20px}}
 @media print{#s5{display:block;break-before:page}#s5 .section-label{display:flex;margin-bottom:18px}#s5 p{font-size:13px}#s5 h2{font-size:25px}}
 
-#agent-map{--line:#797770;--ink:#141414;--accent:#b33712;--paper:#f4f3ef;--rule:#c9c6bd;margin:0;min-width:0;padding:20px 0 0;border-top:1px solid var(--ink);break-inside:avoid;scroll-margin-top:20px}
-#agent-map .map-head{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:19px;line-height:1.5;font-weight:500}
-#agent-map .map-no{font:12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--accent)}
-#agent-map .map-tier{display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid var(--ink);max-width:460px;margin:auto;padding:14px 16px;font-size:14px;line-height:1.55;text-align:center}
-#agent-map b{font-weight:600;font-size:16px}
-#agent-map .map-tier b{min-width:68px;white-space:nowrap}
-#agent-map .map-tier span{border-left:1px solid var(--rule);padding-left:18px}
-#agent-map .map-human{background:var(--ink);color:#fff}
-#agent-map .map-human span{border-color:#888681}
-#agent-map .map-link{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:#57554e;line-height:1.3}
-#agent-map .map-link span{width:7em}
-#agent-map .map-link span:first-child{text-align:right}
-#agent-map .map-link svg{display:block;width:24px;height:40px;color:var(--line)}
-#agent-map .map-roles{--g:10px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);list-style:none;padding:40px 0 0;margin:0}
-#agent-map .map-roles:before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:1px solid var(--line)}
-#agent-map .map-roles:after{content:"";position:absolute;top:20px;left:calc(10% - 4px);right:calc(10% - 4px);border-top:1px solid var(--line)}
-#agent-map li{position:relative;display:grid;align-content:start;gap:6px;text-align:center;padding:15px 4px;border:1px solid #aaa89f;line-height:1.5}
-#agent-map li b{font-size:15px}
-#agent-map li span{font-size:13px;color:#504f49}
-#agent-map li:before,#agent-map li:after{content:"";position:absolute;left:50%;top:-21px;height:20px;border-left:1px solid var(--line)}
-#agent-map li:after{border:0;width:5px;height:5px;top:-3px;transform:translateX(-2px);background:var(--line)}
-#agent-map .map-audit{background:#f9e9df;border-color:var(--sig);color:var(--accent)}
-#agent-map .map-audit:after{background:var(--sig)}
-#agent-map .map-loop{position:relative;margin:0 calc(10% - 4px) 0 calc(40% - 1px);height:32px;border:solid var(--sig);border-width:0 1px 1px;display:flex;justify-content:center;align-items:flex-end}
-#agent-map .map-loop:before{content:"";position:absolute;top:2px;left:-4px;width:6px;height:6px;transform:rotate(45deg);border-left:1.5px solid var(--sig);border-top:1.5px solid var(--sig)}
-@media (min-width:800px),print{
- #agent-map .map-roles{padding-bottom:13px}
- #agent-map .map-roles li:not(:last-child) span:before{content:"";position:absolute;top:100%;left:50%;height:13px;border-left:1px solid var(--sig)}
- #agent-map .map-roles li:not(:nth-last-child(-n+2)) span:after{content:"";position:absolute;top:calc(100% + 13px);left:50%;width:calc(100% + 12px);border-top:1px solid var(--sig)}
- #agent-map .map-loop:after{content:"";position:absolute;right:-1px;bottom:100%;height:13px;border-right:1px solid var(--sig)}
-}
-#agent-map .map-loop span{font-size:13px;color:var(--accent);background:var(--paper);line-height:1.5;transform:translateY(50%);padding:0 10px;text-align:center}
-#agent-map figcaption{margin:36px 0 0;padding:15px 0 0;border-top:1px solid var(--rule);color:#393832;line-height:1.8;font-size:15px;max-width:100%}
+#agent-map{--paper:#f4f3ef;--ink:#141414;--accent:#b5370f;--signal:#d64716;--rule:#c9c6bd;--mono:'IBM Plex Mono',monospace;margin:0;min-width:0;padding:19px 0 0;border-top:1px solid var(--ink);break-inside:avoid;scroll-margin-top:18px}
+#agent-map .map-head,#map-title,#agent-map .map-key,#agent-map .map-key span{display:flex;align-items:center}
+#agent-map .map-head{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 17px}
+#map-title{gap:13px;line-height:1.5;flex-wrap:wrap}
+#map-title b{font-size:21px;font-weight:550;letter-spacing:-.02em}
+#agent-map .map-no,#agent-map .map-v{font:13px/1.4 var(--mono);color:var(--accent)}
+#agent-map .map-no{letter-spacing:.045em}
+#agent-map .map-v{color:#56534c}
+#agent-map .map-key{gap:20px;line-height:1.5;color:#514f49;font-size:12.5px}
+#agent-map .map-key span{gap:7px;white-space:nowrap}
+#agent-map .map-key span:before{content:"";width:26px;border-top:1.5px solid #514f49}
+#agent-map .map-key span:last-child{color:var(--accent)}
+#agent-map .map-key span:last-child:before{border-top:1.5px dashed var(--signal)}
+#agent-map .map-alt{position:absolute;height:1px;width:120px;overflow:hidden;clip-path:inset(50%);overflow-wrap:anywhere;white-space:normal}
+#agent-map .topology{display:block;width:100%;height:auto;margin:auto;text-rendering:geometricPrecision}
+#agent-map .portrait{display:none}
+#agent-map .way,#agent-map .ret{fill:none;stroke:#69675f;stroke-width:1.28;stroke-linejoin:round}
+#agent-map .ret{stroke:#d0552d;stroke-dasharray:5 4;stroke-width:1.38}
+#agent-map .wire{font-size:13px;font-weight:450;fill:#514f49}
+#agent-map .red{fill:var(--accent)}
+#agent-map .plate,#agent-map .sheet{fill:#fcfbf8;stroke:#8e8b80;stroke-width:1}
+#agent-map .sheet{fill:#e9e8e0;stroke:#9f9c91}
+#agent-map .control .plate{stroke:#141414;stroke-width:1.35}
+#agent-map .verify .plate{fill:#fbeae0;stroke:#cc4718;stroke-width:1.45}
+#agent-map .who .plate{fill:var(--ink);stroke:var(--ink)}
+#agent-map .role{font-size:17px;font-weight:600;fill:var(--ink)}
+#agent-map .job{font-size:13.5px;font-weight:400;fill:#48463f}
+#agent-map .serial{font:12px var(--mono);fill:#68655c}
+#agent-map .glyph{stroke:#36342e;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#agent-map .verify .role,#agent-map .verify .serial{fill:var(--accent)}
+#agent-map .verify .glyph{stroke:var(--accent)}
+#agent-map .who .glyph{stroke:#fff}
+#agent-map .who .role{fill:white;font-size:18px}
+#agent-map .who .job{fill:#f1eee8}
+#agent-map .portrait .role,#agent-map .portrait .who .role{font-size:14px}
+#agent-map .portrait .job{font-size:12.7px}
+#agent-map .portrait .serial,#agent-map .portrait .wire{font-size:12px}
+#agent-map .actor.active .plate{stroke:var(--signal);stroke-width:2}
+#agent-map .actor.active .glyph{stroke:var(--signal)}
+#agent-map .actor.active .serial{fill:var(--accent);font-weight:600}
+#agent-map .actor.active:not(.who):not(.verify) .plate{fill:#fff7ee}
+#agent-map .story:not([hidden]){display:grid;grid-template-columns:auto 1fr auto;gap:17px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);margin-top:8px}
+#agent-map .story-label{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:13px;font-weight:500}
+#agent-map .meter{display:flex;gap:3px}
+#agent-map .meter i{height:3px;width:10px;background:#d3d0c7}
+#agent-map .meter i.hit{background:var(--signal)}
+#agent-map .story-copy{font-size:14px;line-height:1.65;color:#25241f}
+#agent-map .motion-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:13px;height:40px;padding:0 10px;color:var(--ink);border:1px solid #b3b0a7;border-radius:3px;cursor:pointer;background:transparent;touch-action:manipulation}
+#agent-map .motion-btn:hover{background:#eae8e1}
+#agent-map .motion-btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#agent-map .motion-btn svg{color:var(--accent)}
+#agent-map [data-icon]{display:none}
+#agent-map [data-state="pause"] [data-icon="pause"],#agent-map [data-state="play"] [data-icon="play"],#agent-map [data-state="again"] [data-icon="again"],#agent-map [data-state="step"] [data-icon="step"]{display:block}
+#agent-map figcaption{border-top:1px solid var(--rule);padding-top:13px;margin-top:3px;font-size:15px;line-height:1.8;color:#393832}
 @media screen and (max-width:799px){
- #agent-map .map-head{font-size:18px;gap:10px;margin-bottom:18px}
- #agent-map .map-tier{max-width:none;gap:12px;padding:12px 9px}
- #agent-map .map-tier b{min-width:62px;font-size:15px}
- #agent-map .map-tier span{padding-left:12px;text-align:left;flex:1 1 auto}
- #agent-map .map-link{gap:7px}
- #agent-map .map-roles{grid-template-columns:minmax(0,1fr);padding:18px 0 0 22px;gap:8px}
- #agent-map .map-roles:before{left:6px;height:auto;bottom:26px}
- #agent-map .map-roles:after{display:none}
- #agent-map li{display:flex;min-height:52px;align-items:center;justify-content:space-between;gap:4px;text-align:left;padding:10px 12px}
- #agent-map li b{font-size:14px;white-space:nowrap}
- #agent-map li span{font-size:13px;text-align:right}
- #agent-map li:before{left:-17px;top:50%;width:16px;height:0;border:0;border-top:1px solid var(--line)}
- #agent-map li:after{left:-1px;top:calc(50% - 2px)}
- #agent-map .map-loop{margin:0 14px 0 6px;height:26px}
- #agent-map .map-loop:before{top:-52px}
- #agent-map .map-loop:after{content:"";position:absolute;left:-1px;bottom:100%;height:52px;border-left:1px solid var(--sig)}
- #agent-map .map-roles:before{bottom:55px}
- #agent-map li.map-audit:before{border-color:var(--sig)}
- #agent-map .map-tier span{text-wrap:balance}
- #agent-map .map-tier b{font-size:15px}
- #agent-map .map-loop span{padding:0 7px}
- #agent-map figcaption{margin-top:30px;font-size:14px}
+ #agent-map .map-head{gap:9px}
+ #map-title{gap:9px}
+ #map-title b{font-size:18px}
+ #agent-map .map-v,#agent-map .map-no{font-size:12px}
+ #agent-map .story-label{gap:8px}
+ #agent-map .meter i{width:7px}
+ #agent-map .story:not([hidden]){gap:10px}
+ #agent-map .story-copy{font-size:13.5px}
 }
-@media screen and (max-width:359px){
- #agent-map li{padding:8px 7px}
- #agent-map li span{font-size:12px}
- #agent-map .map-loop span{font-size:12px}
+@media screen and (min-width:720px) and (max-width:1099px){
+ #agent-map .landscape .job{font-size:14.6px}
+ #agent-map .landscape .role{font-size:18px}
+ #agent-map .landscape .serial{font-size:13px}
+ #agent-map .landscape .wire{font-size:14px}
+ #agent-map .story-copy{font-size:13.5px}
 }
-@media print{#agent-map{print-color-adjust:exact;-webkit-print-color-adjust:exact}#agent-map li b{font-size:12px}#agent-map li span{font-size:11px}#agent-map .map-loop span{font-size:11px}}
+@media screen and (max-width:719px){
+ #agent-map{padding-top:14px}
+ #agent-map .landscape{display:none}
+ #agent-map .portrait{display:block;max-width:425px}
+ #agent-map .map-head{display:grid;gap:7px;margin-bottom:8px}
+ #agent-map .map-key{font-size:12px;gap:16px}
+ #agent-map .story:not([hidden]){grid-template-columns:1fr auto;gap:3px 8px;padding:6px 0 12px;margin-top:4px}
+ #agent-map .story-label{gap:13px}
+ #agent-map .meter i{width:11px}
+ #agent-map .motion-btn{border:0;height:40px;padding:0 6px;min-width:62px}
+ #agent-map .story-copy{grid-column:1/-1;font-size:14px;min-height:3.3em;text-wrap:balance}
+ #agent-map .motion-btn{grid-area:1/2}
+ #agent-map figcaption{font-size:14px}
+}
+@media screen and (max-width:374px){
+ #map-title{gap:6px}
+ #map-title b{font-size:16px}
+ #agent-map .map-no,#agent-map .map-v{font-size:11px}
+ #agent-map .portrait .job{font-size:13.2px}
+ #agent-map .portrait .wire{font-size:12.5px}
+ #agent-map .portrait .role{font-size:14.8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #agent-map .plate,#agent-map .glyph{transition:stroke .24s ease,fill .24s ease,stroke-width .24s ease}
+}
+@media print{
+ #agent-map{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #agent-map .story:not([hidden]),#agent-map .signals{display:none}
+ #agent-map .actor.active .plate{stroke:#141414;stroke-width:1}
+}
+
 </style></head><body><main style="--sig: #d9481c;position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 64px;box-sizing:border-box">
 
 
@@ -1251,24 +1290,99 @@ main{width:100%} .report-section>*{min-width:0}.section-content{width:100%}
   <div class="section-label"><span style="color:var(--sig)">§5.0</span><span>年末回望</span></div>
   <div class="section-content">
     <h2>随着模型对社会的渗透，<br>人和组织都在发生某种<strong>「变异」</strong>。</h2>
-    <p>回看这一年，多 Agent 协作系统是从日常工作里一步步长出来的。二季度，我把重复的项目审查交给工具。三季度，我厘清了哪些工作交给 AI，哪些判断留给人。四季度，我把经营核算、生产验收和目标评审中反复用到的协作方法，整理成了五个角色和一套可复用的流程。</p>
+    <p>回看这一年，多 Agent 协作系统是从日常工作里一步步长出来的。二季度，我把重复的项目审查交给工具。三季度，我厘清了哪些工作交给 AI，哪些判断留给人。四季度，我把经营核算、生产验收和目标评审中反复用到的协作方法，整理成一套流程，由总控 Agent 按需调度五个专业角色。</p>
     <article class="year-entry">
       <h3><span>01 / 协作</span>从日常分工到多 Agent 协作</h3>
       <p>过去需要一个团队分头完成的工作，现在我可以一个人组织多个 Agent 协作。核对经营数据时，查证据和算指标可以并行。评审方案时，我让不同的 Agent 分别提出建议、寻找反例。我负责定义问题、确定标准，并对最终判断负责。</p>
     </article>
     <figure id="agent-map" aria-labelledby="map-title" aria-describedby="map-caption">
-      <div class="map-head" id="map-title"><span class="map-no">FIG. 01</span>多 Agent 协作架构</div>
-      <div class="map-tier map-human"><b>人</b><span>明确问题和标准，决策并担责</span></div>
-      <div class="map-link"><span>提出任务</span><svg aria-hidden="true" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 0V37M1 32L5 37L9 32M19 40V3M15 8L19 3L23 8"/></svg><span>汇报结论</span></div>
-      <div class="map-tier"><b>AI 总控</b><span>拆解任务，按需分派、协调与汇总</span></div>
-      <ul class="map-roles" aria-label="五个专业 Agent，按任务需要参与">
-        <li><b>证据员</b><span>查原件，核对版本</span></li>
-        <li><b>经营数据分析员</b><span>复算指标，解释差异</span></li>
-        <li><b>方案参谋</b><span>比较方案，分析取舍</span></li>
-        <li><b>交付编辑</b><span>按受众组织成稿</span></li>
-        <li class="map-audit"><b>独立复核员</b><span>先查原件，再核成稿</span></li>
-      </ul>
-      <div class="map-loop"><span>退回对应角色修订，再独立复核</span></div>
+      <div class="map-head">
+        <div id="map-title"><span class="map-no">FIG. 01</span><b>王颢的 AI 经营协作团队</b><span class="map-v">V1.0</span></div>
+        <div class="map-key" aria-hidden="true"><span>任务与成果</span><span>退回修订</span></div>
+      </div>
+      <div class="diagram">
+        <svg class="topology landscape" viewBox="0 0 924 561" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gridd" patternUnits="userSpaceOnUse" width="18" height="18" x="5" y="6"><circle cx=".9" cy=".9" r=".82" fill="#928e80" opacity=".27"/></pattern><marker id="enddi" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0.7 7 4 0 7.3 1.7 4Z" fill="#55534d"/></marker><marker id="enddr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0.7 7 4 0 7.3 1.7 4Z" fill="#c84a20"/></marker></defs><rect width="924" height="561" fill="url(#gridd)"/><path data-path="task" class="way" d="M109 96V161" marker-end="url(#enddi)"/>
+<path data-path="brief" class="way" d="M239 162V97" marker-end="url(#enddi)"/>
+<path data-path="result" class="way" d="M503 96V119Q503 129 493 129H379Q369 129 369 139V173Q369 183 359 183H351" marker-end="url(#enddi)"/>
+<path data-path="use" class="way" d="M350 216H435" marker-end="url(#enddi)"/>
+<path data-path="shared" class="way" d="M436 216H351" marker-end="url(#enddi)"/>
+<path data-path="read" class="way" d="M689 154V97" marker-end="url(#enddi)"/>
+<path data-path="dist-proof" class="way" d="M191 238V255Q191 265 181 265H114Q104 265 104 275V325" marker-end="url(#enddi)"/>
+<path data-path="dist-data" class="way" d="M191 238V255Q191 265 201 265H348Q358 265 358 275V325" marker-end="url(#enddi)"/>
+<path data-path="dist-plan" class="way" d="M191 238V255Q191 265 201 265H603Q613 265 613 275V325" marker-end="url(#enddi)"/>
+<path data-path="verify-main" class="way" d="M394 526V534Q394 544 404 544H881Q893 544 893 532V70Q893 58 881 58H755" marker-end="url(#enddi)"/>
+<path data-path="revision" class="ret" d="M754 76H802Q814 76 814 88V480Q814 492 802 492H554" marker-end="url(#enddr)"/>
+<path data-path="fix-proof" class="ret" d="M814 296H621C618 296 619 289 613 289S608 296 605 296H366C363 296 364 289 358 289S353 296 350 296H184Q174 296 174 306V325" marker-end="url(#enddr)"/>
+<path data-path="return-data" fill="none" stroke="none" d="M754 76H802Q814 76 814 88V296H621C618 296 619 289 613 289S608 296 605 296H438Q428 296 428 306V325"/>
+<path data-path="fix-data" class="ret" d="M438 296Q428 296 428 306V325" marker-end="url(#enddr)"/>
+<path data-path="fix-plan" class="ret" d="M693 296Q683 296 683 306V325" marker-end="url(#enddr)"/>
+<path data-path="send-proof" class="way" d="M139 402V418Q139 430 151 430H284Q294 430 294 440V457" marker-end="url(#enddi)"/>
+<path data-path="send-data" class="way" d="M394 402V457" marker-end="url(#enddi)"/>
+<path data-path="send-plan" class="way" d="M649 402V418Q649 430 637 430H504Q494 430 494 440V457" marker-end="url(#enddi)"/>
+<g transform="translate(109 129)"><rect fill="#f4f3ef" x="-32.0" y="-10.66" width="64" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">交办任务</text></g>
+<g transform="translate(239 129)"><rect fill="#f4f3ef" x="-32.0" y="-10.66" width="64" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">决策摘要</text></g>
+<g transform="translate(437 129)"><rect fill="#f4f3ef" x="-51.5" y="-10.66" width="103" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">结论与待决事项</text></g>
+<g transform="translate(393 216)"><rect fill="#f4f3ef" x="-19.0" y="-10.66" width="38" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">共享</text></g>
+<g transform="translate(689 125)"><rect fill="#f4f3ef" x="-25.5" y="-10.66" width="51" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">查原件</text></g>
+<g transform="translate(483 265)"><rect fill="#f4f3ef" x="-32.0" y="-10.66" width="64" height="21.32"/><text x="0" y="4.42" text-anchor="middle" class="wire">按需分派</text></g>
+<g transform="translate(893 270)"><rect fill="#f4f3ef" x="-8.58" y="-32.0" width="17.16" height="64"/><text x="0" y="-18.004999999999995" text-anchor="middle" class="wire">提</text><text x="0" y="-3.0549999999999997" text-anchor="middle" class="wire">交</text><text x="0" y="11.895" text-anchor="middle" class="wire">复</text><text x="0" y="26.845" text-anchor="middle" class="wire">核</text></g>
+<g transform="translate(814 190)"><rect fill="#f4f3ef" x="-8.58" y="-19.0" width="17.16" height="38"/><text x="0" y="-3.0549999999999997" text-anchor="middle" class="wire red">退</text><text x="0" y="11.895" text-anchor="middle" class="wire red">修</text></g>
+<g data-role="who" class="actor who" transform="translate(32 20)"><rect class="plate" width="318" height="76" rx="4"/><g class="glyph" transform="translate(18 26.0)"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></g><text x="57" y="34.0" text-anchor="start" class="role">王颢</text><text x="57" y="56.0" text-anchor="start" class="job">确定目的与标准，作最终决策</text></g>
+<g data-role="control" class="actor control" transform="translate(32 162)"><rect class="plate" width="318" height="76" rx="4"/><g class="glyph" transform="translate(18 26.0)"><rect x="9" y="2" width="6" height="5" rx=".7"/><path d="M12 7v9m-9 0v-5h18v5"/><rect x="1" y="16" width="4" height="5"/><rect x="10" y="16" width="4" height="5"/><rect x="19" y="16" width="4" height="5"/></g><text x="57" y="34.0" text-anchor="start" class="role">总控 Agent</text><text x="57" y="56.0" text-anchor="start" class="job">拆解任务，调度与汇总</text><text x="305" y="20" text-anchor="end" class="serial">01</text></g>
+<g data-role="verify" class="actor verify" transform="translate(436 20)"><rect class="plate" width="318" height="76" rx="4"/><g class="glyph" transform="translate(18 26.0)"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5zM8 12l3 3 5-6"/></g><text x="57" y="34.0" text-anchor="start" class="role">独立复核 Agent</text><text x="57" y="56.0" text-anchor="start" class="job">查原件、找反例，提出退修意见</text><text x="305" y="20" text-anchor="end" class="serial">06</text></g>
+<g data-role="archive" class="actor archive" transform="translate(436 162)"><rect x="8" y="-8" width="302" height="76" class="sheet" rx="2"/><rect x="4" y="-4" width="310" height="76" class="sheet" rx="2"/><rect class="plate" width="318" height="76" rx="4"/><g class="glyph" transform="translate(18 26.0)"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></g><text x="57" y="34.0" text-anchor="start" class="role">项目资料与任务记录</text><text x="57" y="56.0" text-anchor="start" class="job">共享原件、版本与历史决策</text></g>
+<g data-role="proof" class="actor proof" transform="translate(32 326)"><rect class="plate" width="214" height="76" rx="4"/><g class="glyph" transform="translate(14 26.0)"><path d="M10 21H4V3h11l4 4v3M8 8h5M8 12h3"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></g><text x="53" y="34.0" text-anchor="start" class="role">证据 Agent</text><text x="53" y="56.0" text-anchor="start" class="job">查证来源，核对版本</text><text x="201" y="20" text-anchor="end" class="serial">02</text></g>
+<g data-role="data" class="actor data" transform="translate(287 326)"><rect class="plate" width="214" height="76" rx="4"/><g class="glyph" transform="translate(14 26.0)"><path d="M2 21h20M4 17v-6h3v6M11 17V4h3v13M18 17V8h3v9"/></g><text x="53" y="34.0" text-anchor="start" class="role">数据 Agent</text><text x="53" y="56.0" text-anchor="start" class="job">复算指标，解释差异</text><text x="201" y="20" text-anchor="end" class="serial">03</text></g>
+<g data-role="plan" class="actor plan" transform="translate(542 326)"><rect class="plate" width="214" height="76" rx="4"/><g class="glyph" transform="translate(14 26.0)"><path d="M12 22v-5Q12 11 5 8L2 7m5-3L2 7l1 5M12 18V11q0-6 6-6h4m-4-4 4 4-4 4"/></g><text x="53" y="34.0" text-anchor="start" class="role">参谋 Agent</text><text x="53" y="56.0" text-anchor="start" class="job">比较方案，分析取舍</text><text x="201" y="20" text-anchor="end" class="serial">04</text></g>
+<g data-role="draft" class="actor draft" transform="translate(235 458)"><rect class="plate" width="318" height="68" rx="4"/><g class="glyph" transform="translate(18 22.0)"><path d="M3 17 16 4l4 4L7 21l-5 1zM16 4l2-2q1-1 2 0l2 2q1 1 0 2l-2 2M3 17l4 4M12 21h10"/></g><text x="57" y="30.0" text-anchor="start" class="role">交付 Agent</text><text x="57" y="52.0" text-anchor="start" class="job">按受众整理依据与结论</text><text x="305" y="20" text-anchor="end" class="serial">05</text></g><g class="signals"></g></svg>
+<svg class="topology portrait" viewBox="0 0 356 510" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gridm" patternUnits="userSpaceOnUse" width="18" height="18" x="5" y="6"><circle cx=".9" cy=".9" r=".82" fill="#928e80" opacity=".27"/></pattern><marker id="endmi" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0.7 7 4 0 7.3 1.7 4Z" fill="#55534d"/></marker><marker id="endmr" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0.7 7 4 0 7.3 1.7 4Z" fill="#c84a20"/></marker></defs><rect width="356" height="510" fill="url(#gridm)"/><path data-path="task" class="way" d="M39 80V137" marker-end="url(#endmi)"/>
+<path data-path="brief" class="way" d="M117 138V81" marker-end="url(#endmi)"/>
+<path data-path="result" class="way" d="M209 80V98Q209 105 202 105H170Q161 105 161 114V149Q161 156 155 156H150" marker-end="url(#endmi)"/>
+<path data-path="use" class="way" d="M149 194H175" marker-end="url(#endmi)"/>
+<path data-path="shared" class="way" d="M176 194H150" marker-end="url(#endmi)"/>
+<path data-path="read" class="way" d="M276 130V81" marker-end="url(#endmi)"/>
+<path data-path="dist-proof" class="way" d="M77 206V221Q77 228 70 228H42Q35 228 35 235V277" marker-end="url(#endmi)"/>
+<path data-path="dist-data" class="way" d="M77 206V221Q77 228 84 228H138Q145 228 145 235V277" marker-end="url(#endmi)"/>
+<path data-path="dist-plan" class="way" d="M77 206V221Q77 228 84 228H244Q251 228 251 235V277" marker-end="url(#endmi)"/>
+<path data-path="verify-main" class="way" d="M162 478V489Q162 497 170 497H339Q346 497 346 490V43Q346 36 339 36H320" marker-end="url(#endmi)"/>
+<path data-path="revision" class="ret" d="M319 61H322Q328 61 328 67V437Q328 444 321 444H260" marker-end="url(#endmr)"/>
+<path data-path="fix-proof" class="ret" d="M328 253H257C255 253 256 248 251 248S247 253 245 253H151C149 253 150 248 145 248S141 253 139 253H79Q72 253 72 260V277" marker-end="url(#endmr)"/>
+<path data-path="return-data" fill="none" stroke="none" d="M319 61H322Q328 61 328 67V253H257C255 253 256 248 251 248S247 253 245 253H186Q179 253 179 260V277"/>
+<path data-path="fix-data" class="ret" d="M186 253Q179 253 179 260V277" marker-end="url(#endmr)"/>
+<path data-path="fix-plan" class="ret" d="M291 253Q284 253 284 260V277" marker-end="url(#endmr)"/>
+<path data-path="send-proof" class="way" d="M54 366V381Q54 389 62 389H92Q100 389 100 397V409" marker-end="url(#endmi)"/>
+<path data-path="send-data" class="way" d="M162 366V409" marker-end="url(#endmi)"/>
+<path data-path="send-plan" class="way" d="M270 366V381Q270 389 262 389H231Q223 389 223 397V409" marker-end="url(#endmi)"/>
+<g transform="translate(39 108)"><rect fill="#f4f3ef" x="-13.5" y="-9.43" width="27.0" height="18.86"/><text x="0" y="3.91" text-anchor="middle" class="wire">交办</text></g>
+<g transform="translate(117 108)"><rect fill="#f4f3ef" x="-13.5" y="-9.43" width="27.0" height="18.86"/><text x="0" y="3.91" text-anchor="middle" class="wire">摘要</text></g>
+<g transform="translate(181 105)"><rect fill="#f4f3ef" x="-25.0" y="-9.43" width="50.0" height="18.86"/><text x="0" y="3.91" text-anchor="middle" class="wire">复核结论</text></g>
+<g transform="translate(276 106)"><rect fill="#f4f3ef" x="-19.25" y="-9.43" width="38.5" height="18.86"/><text x="0" y="3.91" text-anchor="middle" class="wire">查原件</text></g>
+<g transform="translate(196 228)"><rect fill="#f4f3ef" x="-25.0" y="-9.43" width="50.0" height="18.86"/><text x="0" y="3.91" text-anchor="middle" class="wire">按需分派</text></g>
+<g transform="translate(346 176)"><rect fill="#f4f3ef" x="-7.590000000000001" y="-13.5" width="15.180000000000001" height="27.0"/><text x="0" y="-2.7024999999999997" text-anchor="middle" class="wire">送</text><text x="0" y="10.5225" text-anchor="middle" class="wire">审</text></g>
+<g transform="translate(328 234)"><rect fill="#f4f3ef" x="-7.590000000000001" y="-13.5" width="15.180000000000001" height="27.0"/><text x="0" y="-2.7024999999999997" text-anchor="middle" class="wire red">退</text><text x="0" y="10.5225" text-anchor="middle" class="wire red">修</text></g>
+<g data-role="who" class="actor who" transform="translate(5 12)"><rect class="plate" width="144" height="68" rx="3"/><g class="glyph" transform="translate(64.0 4) scale(.67)"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></g><text x="72.0" y="38" text-anchor="middle" class="role">王颢</text><text x="72.0" y="57" text-anchor="middle" class="job">定目标，作最终决策</text></g>
+<g data-role="verify" class="actor verify" transform="translate(176 12)"><rect class="plate" width="143" height="68" rx="3"/><text x="71.5" y="18" text-anchor="middle" class="serial">06</text><text x="71.5" y="38" text-anchor="middle" class="role">独立复核 Agent</text><text x="71.5" y="57" text-anchor="middle" class="job">查原件、反证与退修</text></g>
+<g data-role="control" class="actor control" transform="translate(5 138)"><rect class="plate" width="144" height="68" rx="3"/><text x="72.0" y="18" text-anchor="middle" class="serial">01</text><text x="72.0" y="38" text-anchor="middle" class="role">总控 Agent</text><text x="72.0" y="57" text-anchor="middle" class="job">任务拆解、调度与汇总</text></g>
+<g data-role="archive" class="actor archive" transform="translate(176 138)"><rect x="8" y="-8" width="127" height="68" class="sheet" rx="2"/><rect x="4" y="-4" width="135" height="68" class="sheet" rx="2"/><rect class="plate" width="143" height="68" rx="3"/><g class="glyph" transform="translate(63.5 4) scale(.67)"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></g><text x="71.5" y="38" text-anchor="middle" class="role">共享资料与记录</text><text x="71.5" y="57" text-anchor="middle" class="job">原件、版本与历史决策</text></g>
+<g data-role="proof" class="actor proof" transform="translate(5 278)"><rect class="plate" width="98" height="88" rx="3"/><text x="49.0" y="18" text-anchor="middle" class="serial">02</text><text x="49.0" y="39" text-anchor="middle" class="role">证据 Agent</text><text x="49.0" y="60" text-anchor="middle" class="job">查证来源</text><text x="49.0" y="76" text-anchor="middle" class="job">核对版本</text></g>
+<g data-role="data" class="actor data" transform="translate(113 278)"><rect class="plate" width="98" height="88" rx="3"/><text x="49.0" y="18" text-anchor="middle" class="serial">03</text><text x="49.0" y="39" text-anchor="middle" class="role">数据 Agent</text><text x="49.0" y="60" text-anchor="middle" class="job">复算指标</text><text x="49.0" y="76" text-anchor="middle" class="job">解释差异</text></g>
+<g data-role="plan" class="actor plan" transform="translate(221 278)"><rect class="plate" width="98" height="88" rx="3"/><text x="49.0" y="18" text-anchor="middle" class="serial">04</text><text x="49.0" y="39" text-anchor="middle" class="role">参谋 Agent</text><text x="49.0" y="60" text-anchor="middle" class="job">比较方案</text><text x="49.0" y="76" text-anchor="middle" class="job">分析取舍</text></g>
+<g data-role="draft" class="actor draft" transform="translate(65 410)"><rect class="plate" width="194" height="68" rx="3"/><text x="97.0" y="18" text-anchor="middle" class="serial">05</text><text x="97.0" y="38" text-anchor="middle" class="role">交付 Agent</text><text x="97.0" y="57" text-anchor="middle" class="job">按受众整理依据与结论</text></g><g class="signals"></g></svg>
+      </div>
+      <div class="map-alt">王颢提出问题、确定标准并作最终决策。总控 Agent 协调五个专业角色。证据、数据与参谋按需并行，分别核对原件、复算指标和比较方案。交付 Agent 组织成稿。各角色共用项目资料、任务记录与历史决策。独立复核 Agent 先查原件，再审初稿，遇到问题可退回对应角色修订。复核结论和待决事项经总控汇总，交王颢判断。</div>
+      <div class="story" hidden>
+        <div class="story-label">协作示例<span class="meter" aria-hidden="true"></span></div>
+        <div class="story-copy" aria-live="off"></div>
+        <button class="motion-btn" type="button">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true">
+            <path data-icon="pause" d="M6 4v10m6-10v10" stroke="currentColor" fill="none" stroke-width="2.2"/>
+            <path data-icon="play" d="M4.5 2.5 15 9 4.5 15.5Z" fill="currentColor"/>
+            <path data-icon="again" d="M2 2v5h5M2.5 6.5A6.5 6.5 0 1 1 3 12" stroke="currentColor" stroke-width="1.6" fill="none"/>
+            <path data-icon="step" d="M3 9h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          </svg>
+          <span></span>
+        </button>
+      </div>
       <figcaption id="map-caption">复核者先看原件，独立得出结论，再看初稿。这样，起草时的假设也有机会被质疑。</figcaption>
     </figure>
     <article class="year-entry">
@@ -1286,4 +1400,110 @@ main{width:100%} .report-section>*{min-width:0}.section-content{width:100%}
 <footer style="position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:2px solid #141414;font-family:&#x27;IBM Plex Mono&#x27;,monospace;font-size:12px;color:#5c5a55">
   <span>END OF REPORT · 王颢</span><span>Open-Quest academy</span>
 </footer>
-</main></body></html>
+</main>
+<script>
+(() => {
+ const root=document.getElementById('agent-map');
+ const story=root.querySelector('.story');
+ const copy=story.querySelector('.story-copy');
+ const button=story.querySelector('button');
+ const mobile=matchMedia('(max-width:719px)');
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ const steps=[
+  ['看板显示已验收 1,206 门课程，逐门核对，结果还一样吗？','who control',[[0.08,.72,'task']]],
+  ['证据员查验收清单，数据分析员同时按课程 ID 复算。','control proof data',[[0,.64,'dist-proof'],[0,.77,'dist-data'],[.11,.69,'read']]],
+  ['交付编辑汇总清单和复算结果，将初稿送交独立复核。','proof data draft',[[0,.32,'send-proof'],[.04,.32,'send-data'],[.33,.98,'verify-main']]],
+  ['复核员发现《情绪急救箱》仍在验收，却已计入总数。','verify archive',[[.03,.55,'read']]],
+  ['退回数据分析员，核对这门课的验收状态和计数规则。','verify data',[[.04,.9,'return-data']]],
+  ['数据分析员补充差异明细，交付编辑修订后再次送审。','data draft verify',[[0,.27,'send-data'],[.28,.96,'verify-main']]],
+  ['总控把复核结论和待决事项整理成摘要，交由王颢判断。','control who',[[0,.4,'result'],[.45,.78,'brief']]]
+ ];
+ const progress=steps.map(()=>story.querySelector('.meter').appendChild(document.createElement('i')));
+ let graph,paths,signals,actors;
+ let elapsed=0,prev=null,raf=0,visible=false,playing=!calm.matches,done=false,step=-1;
+ const span=3300;
+ function bind(){
+  root.querySelectorAll('.signals').forEach(g=>g.replaceChildren());
+  root.querySelectorAll('.active').forEach(a=>a.classList.remove('active'));
+  graph=root.querySelector(mobile.matches?'.portrait':'.landscape');
+  actors=Array.from(graph.querySelectorAll('[data-role]'));
+  paths=new Map([...graph.querySelectorAll('path[data-path]')].map(p=>[p.dataset.path,[p,p.getTotalLength()]]));
+  signals=Array.from({length:3},()=>{
+   const e=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   e.setAttribute('r',mobile.matches?'3.7':'4.6');
+   e.setAttribute('fill','#de4714');e.setAttribute('stroke','#fff7ed');e.setAttribute('stroke-width','1.6');
+   e.setAttribute('visibility','hidden');
+   graph.querySelector('.signals').appendChild(e);
+   return e;
+  });
+  graph.querySelector('.signals').after(...Array.from(graph.children).filter(g=>g.querySelector('.wire')));
+  step=-1;
+ }
+ function mode(){
+  const key=done?'again':calm.matches?'step':playing?'pause':'play';
+  const label={again:'重播',step:'下一步',pause:'暂停',play:'继续'}[key];
+  button.dataset.state=key;
+  copy.setAttribute('aria-live',calm.matches?'polite':'off');
+  button.querySelector('span').textContent=label;
+  button.setAttribute('aria-label',key==='step'?'查看协作演示的下一步':label+'协作演示');
+ }
+ function render(){
+  const pos=elapsed/span;
+  const i=Math.min(steps.length-1,Math.floor(pos)),t=pos-i;
+  const [text,names,flights]=steps[i];
+  if(i!==step||done){
+   copy.textContent=text;
+   step=i;
+   progress.forEach((p,k)=>p.classList.toggle('hit',k<=i));
+   actors.forEach(a=>a.classList.toggle('active',!done&&names.split(' ').includes(a.dataset.role)));
+  }
+  signals.forEach((c,j)=>{
+   const route=flights[j];
+   if(!route||done||calm.matches||t<route[0]||t>route[1]){
+    c.setAttribute('visibility','hidden');return;
+   }
+   const [s,e,id,start=0,stop=1]=route;
+   const [p,length]=paths.get(id);
+   const f=(t-s)/(e-s);
+   const along=start+(stop-start)*f;
+   const at=p.getPointAtLength(along*length);
+   c.setAttribute('cx',at.x);c.setAttribute('cy',at.y);
+   c.setAttribute('opacity',Math.min(1,14*f,(1-f)*14));
+   c.setAttribute('visibility','visible');
+  });
+ }
+ function tick(now){
+  if(prev!==null)elapsed+=Math.min(100,now-prev);
+  prev=now;
+  if(elapsed>=span*steps.length){playing=false;done=true;mode()}
+  render();
+  if(playing)raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  cancelAnimationFrame(raf);prev=null;
+  mode();render();
+  if(playing&&visible&&!document.hidden)raf=requestAnimationFrame(tick);
+ }
+ button.addEventListener('click',()=>{
+  if(done){elapsed=0;done=false;playing=!calm.matches;step=-1}
+  else if(calm.matches){elapsed=(step+1)*span;done=step>=steps.length-2}
+  else playing=!playing;
+  sync();
+ });
+ const onChange=(q,fn)=>q.addEventListener?q.addEventListener('change',fn):q.addListener(fn);
+ onChange(calm,()=>{playing=!calm.matches&&!done;sync()});
+ onChange(mobile,()=>{bind();sync()});
+ document.addEventListener('visibilitychange',sync);
+ bind();
+ story.hidden=false;
+ if('IntersectionObserver'in window){
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.44;sync()},{threshold:[0,.44]}).observe(root.querySelector('.diagram'));
+ }else visible=true;
+ sync();
+ // Open the local review copy at the changed figure. The report itself stays navigable.
+ if(location.protocol==='file:'&&!location.hash&&decodeURIComponent(location.pathname).endsWith('协作架构预览.html')){
+  document.fonts.ready.then(()=>requestAnimationFrame(()=>root.scrollIntoView({block:'center',behavior:'instant'})));
+ }
+})();
+
+</script></body></html>
